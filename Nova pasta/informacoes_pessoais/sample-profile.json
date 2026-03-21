@@ -1,0 +1,6 @@
+{
+  "name": "Seu Nome",
+  "age": 30,
+  "avatar": "data:image/png;base64,.... (exemplo)",
+  "note": "Exemplo de arquivo. Arquivos reais são gerados pela função Exportar na página."
+}

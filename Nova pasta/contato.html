@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contato — Conversa Geek</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/Icone.jpg" sizes="32x32" />
+  <link rel="icon" href="img/Icone.jpg" sizes="16x16" />
+  <link rel="shortcut icon" href="img/Icone.jpg" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Conversa Geek</h1>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html">Home</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="contato.html" class="active">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Contato</h2>
+      <p>Quer falar com a gente? Use o formulário abaixo e enviaremos uma resposta quando possível.</p>
+
+      <form class="contact-form" action="#" method="post" onsubmit="alert('Formulário não enviado — funcionalidade de exemplo.'); return false;">
+        <label>Nome
+          <input type="text" name="name" placeholder="Seu nome" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="seu@exemplo.com" required>
+        </label>
+        <label>Mensagem
+          <textarea name="message" rows="6" placeholder="Escreva sua mensagem" required></textarea>
+        </label>
+        <div style="text-align:center;margin-top:0.75rem">
+          <button class="btn" type="submit">Enviar (exemplo)</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© Conversa Geek — 2026</div>
+  </footer>
+</body>
+</html>

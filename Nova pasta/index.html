@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Conversa Geek</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- alternativa: usar imagem existente como favicon -->
+  <link rel="icon" href="img/Icone.jpg" sizes="32x32" />
+  <link rel="icon" href="img/Icone.jpg" sizes="16x16" />
+  <link rel="shortcut icon" href="img/Icone.jpg" />
+  <meta name="description" content="Página dedicada a conversas sobre cultura geek: filmes, games, tecnologia e afins.">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand-wrap">
+          <div class="brand-icon" id="brandIconPlaceholder" aria-hidden="true">
+            <img id="brandIcon" src="" alt="Ícone do site" hidden>
+            <div class="brand-icon-empty">CG</div>
+          </div>
+          <h1 class="brand">Mundo da Fantasia</h1>
+        </div>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="index.html" class="active">Home</a>
+          <a href="sobre.html">Sobre</a>
+          <a href="contato.html">Contato</a>
+        </nav>
+      </div>
+
+      <!-- input oculto para trocar o ícone do site -->
+      <input type="file" id="brandIconInput" accept="image/*" style="display:none">
+
+      <div class="header-toplinks">
+        <a href="#">Novidades</a>
+        <a href="#">Artigos</a>
+        <a href="#">Comunidade</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <aside class="sidebar" aria-label="Barra lateral">
+        <nav>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="#">Reviews</a></li>
+            <li><a href="#">Tutoriais</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <section class="intro">
+          <h2>Bem-vindo</h2>
+          <p class="lead">Esta página é sobre conversa de coisas geek — compartilhamos ideias e opiniões sobre filmes, séries, jogos, quadrinhos e tecnologia. Fique à vontade para navegar, enviar uma imagem para pré-visualização e explorar os links acima.</p>
+        </section>
+
+        <section class="card">
+          <h3>Espaço para imagem</h3>
+          <div class="image-placeholder" id="imagePlaceholder" tabindex="0" role="button" aria-label="Área para adicionar imagem">
+            <p id="placeholderText">Arraste uma imagem aqui ou use o botão abaixo para escolher um arquivo.</p>
+            <img id="preview" alt="Pré-visualização da imagem" src="" hidden>
+          </div>
+
+          <div class="controls">
+            <input type="file" id="fileInput" accept="image/*">
+            <label for="fileInput" class="btn">
+              <!-- ícone simples SVG + texto -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Adicionar imagem</span>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© Conversa Geek — 2026</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <!-- Mini perfil pessoal (painel flutuante à direita) -->
+  <div class="mini-profile" id="miniProfile" aria-label="Mini perfil">
+    <div class="mini-card">
+      <div class="mini-avatar" id="miniAvatarWrapper" title="Clique para alterar avatar">
+        <img id="miniAvatar" src="" alt="Avatar" hidden>
+        <div class="mini-avatar-empty">Você</div>
+        <input type="file" id="miniAvatarInput" accept="image/*" style="display:none">
+      </div>
+
+      <div class="mini-info">
+        <div id="miniNameDisplay" class="mini-name">Seu nome</div>
+        <div id="miniAgeDisplay" class="mini-age">Idade</div>
+      </div>
+
+      <button class="mini-edit btn" id="miniEditBtn">Editar</button>
+
+      <form id="miniForm" class="mini-form" hidden>
+        <input type="text" id="miniName" placeholder="Seu nome" />
+        <input type="number" id="miniAge" placeholder="Idade" min="0" />
+        <div class="mini-form-actions">
+        </div>
+      </form>
+
+      <div class="mini-actions">
+        <button class="btn" id="miniBadgeBtn" title="Gerar crachá PNG">Gerar crachá</button>
+        <button class="btn" id="miniRemoveBtn" title="Remover perfil">Remover</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
