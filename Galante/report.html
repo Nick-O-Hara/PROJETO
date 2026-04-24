@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relatório — Galante</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="report-wrap">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <h1 style="margin:0;color:var(--primary)">Relatório — Galante</h1>
+      <a href="index.html" style="color:var(--accent);text-decoration:none">Voltar</a>
+    </header>
+
+    <section class="report-grid" aria-label="Grade de personagens">
+      <!-- 5 cards base; conteúdo deixado vazio conforme pedido -->
+  <article class="report-card" role="article" aria-label="Personagem 1">
+    <div class="img-placeholder" aria-hidden="true">Imagem</div>
+    <input type="file" accept="image/*" class="img-input" style="display:none" />
+    <h3>Nome</h3>
+  <div class="report-field">idade: <span data-field="idade"></span></div>
+  <div class="report-field">posição social: <span data-field="posicao"></span></div>
+  <div class="report-field">história: <span data-field="historia"></span></div>
+  </article>
+
+  <article class="report-card" role="article" aria-label="Personagem 2">
+    <div class="img-placeholder" aria-hidden="true">Imagem</div>
+    <input type="file" accept="image/*" class="img-input" style="display:none" />
+    <h3>NOME</h3>
+  <div class="report-field">idade: <span data-field="idade"></span></div>
+  <div class="report-field">posição social: <span data-field="posicao"></span></div>
+  <div class="report-field">história: <span data-field="historia"></span></div>
+  </article>
+
+  <article class="report-card" role="article" aria-label="Personagem 3">
+    <div class="img-placeholder" aria-hidden="true">Imagem</div>
+    <input type="file" accept="image/*" class="img-input" style="display:none" />
+    <h3>NOME</h3>
+  <div class="report-field">idade: <span data-field="idade"></span></div>
+  <div class="report-field">posição social: <span data-field="posicao"></span></div>
+  <div class="report-field">história: <span data-field="historia"></span></div>
+  </article>
+
+  <article class="report-card" role="article" aria-label="Personagem 4">
+    <div class="img-placeholder" aria-hidden="true">Imagem</div>
+    <input type="file" accept="image/*" class="img-input" style="display:none" />
+    <h3>NOME</h3>
+  <div class="report-field">idade: <span data-field="idade"></span></div>
+  <div class="report-field">posição social: <span data-field="posicao"></span></div>
+  <div class="report-field">história: <span data-field="historia"></span></div>
+  </article>
+
+  <article class="report-card" role="article" aria-label="Personagem 5">
+    <div class="img-placeholder" aria-hidden="true">Imagem</div>
+    <input type="file" accept="image/*" class="img-input" style="display:none" />
+    <h3>NOME</h3>
+  <div class="report-field">idade: <span data-field="idade"></span></div>
+  <div class="report-field">posição social: <span data-field="posicao"></span></div>
+  <div class="report-field">história: <span data-field="historia"></span></div>
+  </article>
+
+    </section>
+  </main>
+  <script>
+    // enable clicking placeholders to upload images and preview them
+    (function(){
+      const cards = document.querySelectorAll('.report-card');
+      cards.forEach(card => {
+        const placeholder = card.querySelector('.img-placeholder');
+        const input = card.querySelector('.img-input');
+        if(!placeholder || !input) return;
+    // create overlay button
+    let overlay = document.createElement('div');
+    overlay.className = 'img-overlay';
+  overlay.innerHTML = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4v16M4 12h16" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  overlay.setAttribute('data-tooltip','trocar imagem');
+    overlay.addEventListener('click', (ev) => { ev.stopPropagation(); input.click(); });
+    placeholder.appendChild(overlay);
+    placeholder.addEventListener('click', () => input.click());
+    input.addEventListener('change', (e) => {
+          const f = e.target.files && e.target.files[0];
+          if(!f) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+      // preserve overlay
+      placeholder.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = ev.target.result;
+      img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover'; img.style.borderRadius = '6px';
+      placeholder.appendChild(img);
+      placeholder.appendChild(overlay);
+          };
+          reader.readAsDataURL(f);
+        });
+      });
+    })();
+    // populate character fichas so text stays present after image changes
+    (function(){
+      const fichas = [
+        { nome: 'Draven', idade: 'desconhecido', posicao: 'celebridade temerária', historia: 'cortou seu caminho para a fama com lâminas e espetáculo; os rumores dizem que vive para o aplauso.' },
+        { nome: 'Master Yi', idade: 'desconhecido', posicao: 'eremita meditador', historia: 'um guerreiro silencioso em busca da iluminação; passos leves, presença antiga.' },
+        { nome: 'Brand', idade: 'desconhecido', posicao: 'força consumida', historia: 'um eco de fogo que fala em memórias quebradas; sua chegada queima o que toca.' },
+        { nome: 'Leona', idade: 'desconhecido', posicao: 'guardião solar', historia: 'um escudo firme contra a sombra; fala pouco, age como a luz que não pede permissão.' },
+        { nome: 'LeBlanc', idade: 'desconhecido', posicao: 'conselheira enigmática', historia: 'sussurros e máscaras; ninguém sabe onde começa a verdade e onde termina a ilusão.' }
+      ];
+      const cards = document.querySelectorAll('.report-card');
+      cards.forEach((card, i) => {
+        const ficha = fichas[i];
+        if(!ficha) return;
+        // set name (capitalize first letter, rest lowercase)
+        const h3 = card.querySelector('h3');
+        if(h3) h3.textContent = ficha.nome.charAt(0).toUpperCase() + ficha.nome.slice(1).toLowerCase();
+        // fill fields; lowercase the body text per request
+        const idade = card.querySelector('[data-field="idade"]');
+        const pos = card.querySelector('[data-field="posicao"]');
+        const hist = card.querySelector('[data-field="historia"]');
+        if(idade) idade.textContent = ficha.idade.toLowerCase();
+        if(pos) pos.textContent = ficha.posicao.toLowerCase();
+        if(hist) hist.textContent = ficha.historia.toLowerCase();
+      });
+    })();
+  </script>
+</body>
+</html>

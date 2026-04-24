@@ -1,0 +1,70 @@
+:root{
+  --bg-dark: #07261b; /* fundo muito escuro verde */
+  --card: #0b3d2e;    /* cartão ligeiramente mais claro */
+  --accent: #eafaf0;  /* texto claro */
+  --primary: #9ff7c6; /* verde mais claro/contrastante para o título 'Convite' */
+  --muted: #93bfa8;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;background:var(--bg-dark);color:var(--accent);min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:2rem}
+.wrap{width:980px;max-width:96%;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.brand{font-weight:800;font-size:1.25rem;color:var(--primary)}
+nav a{color:var(--accent);text-decoration:none;margin-left:0.75rem;padding:0.25rem 0.5rem;border-radius:8px}
+nav a:hover{background:var(--glass)}
+.card{background:linear-gradient(180deg,var(--card),#0d422f);padding:1rem;border-radius:12px;box-shadow:0 8px 30px rgba(2,8,6,0.6);border:1px solid rgba(159,247,198,0.08)}
+.hero{display:flex;gap:1rem;align-items:center}
+.hero-info{flex:1}
+.hero h1{margin:0;font-size:1.5rem;color:var(--primary)}
+.hero p{margin:0.35rem 0;color:var(--muted)}
+
+/* Badge preview */
+.preview-area{margin-top:1rem;display:flex;gap:1rem;align-items:flex-start}
+.badge-preview{width:400px;height:240px;border-radius:12px;background:linear-gradient(180deg,#07321f,#0b3d2e);display:flex;align-items:center;padding:18px;color:var(--accent);box-shadow:0 10px 30px rgba(2,8,6,0.6);}
+.avatar{width:110px;height:110px;border-radius:10px;border:3px solid rgba(159,247,198,0.14);overflow:hidden;background:linear-gradient(180deg,var(--glass),transparent);display:flex;align-items:center;justify-content:center;margin-right:18px}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-initial{color:var(--primary);font-weight:800}
+.badge-text{flex:1}
+.badge-text h2{margin:0;color:var(--primary);font-size:20px}
+.badge-text .role{margin-top:8px;color:var(--muted)}
+.controls{width:520px}
+.controls label{display:block;margin-bottom:0.5rem}
+.controls input[type=text],.controls input[type=file]{width:100%;padding:0.5rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--accent)}
+.controls .btn{display:inline-flex;align-items:center;gap:0.6rem;padding:0.5rem 0.8rem;border-radius:10px;background:var(--primary);color:#062618;border:none;cursor:pointer;font-weight:700;margin-top:0.5rem}
+.muted-note{color:var(--muted);font-size:0.9rem;margin-top:0.75rem}
+footer{margin-top:1rem;text-align:center;color:var(--muted);font-size:0.85rem}
+@media(max-width:880px){.preview-area{flex-direction:column}.controls{width:100%}.badge-preview{width:100%}}
+
+/* Report page base layout */
+.report-wrap{max-width:1200px;margin:0 auto;padding:2rem;color:var(--accent);font-size:0.95rem;text-transform:lowercase}
+.report-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;grid-auto-rows:auto}
+.report-card{background:linear-gradient(180deg,var(--card),#0d422f);padding:1rem;border-radius:10px;min-height:160px;border:1px solid rgba(159,247,198,0.04);display:flex;flex-direction:column}
+.report-card .img-placeholder{width:100%;height:120px;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;margin-bottom:0.6rem;flex:0 0 auto}
+.report-card .img-placeholder{cursor:pointer;position:relative;overflow:hidden}
+.report-card .img-placeholder .placeholder-text{pointer-events:none;color:var(--muted)}
+.report-card .img-placeholder .img-overlay{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:center;color:#fff;z-index:3;cursor:pointer}
+.report-card .img-placeholder .img-overlay svg{width:18px;height:18px;display:block}
+/* tooltip */
+.report-card .img-placeholder .img-overlay::after{
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .12s ease, transform .12s ease;
+  pointer-events: none;
+}
+.report-card .img-placeholder .img-overlay:hover::after{opacity:1;transform:translateY(0)}
+.report-card h3{margin:0 0 0.4rem 0;color:var(--primary);text-transform:lowercase;font-size:1rem}
+.report-field{font-size:0.9rem;color:var(--muted);margin-bottom:0.4rem;white-space:normal;overflow-wrap:break-word;word-break:break-word}
+
+@media (max-width:1100px){.report-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.report-grid{grid-template-columns:repeat(1,1fr)}}

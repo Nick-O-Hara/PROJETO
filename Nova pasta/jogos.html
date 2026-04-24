@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jogos — Conversa Geek</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Seção de jogos — Conversa Geek">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-row">
+        <div class="brand-wrap">
+          <div class="brand-icon" aria-hidden="true">
+            <img id="brandIcon" src="" alt="Ícone do site" hidden>
+            <div class="brand-icon-empty">CG</div>
+          </div>
+          <h1 class="brand">Conversa Geek</h1>
+        </div>
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="index.html">Home</a>
+          <a href="sobre.html">Sobre</a>
+          <a href="contato.html">Contato</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <aside class="sidebar" aria-label="Barra lateral">
+        <nav>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+            <li><a href="../Galante/index.html">Galante</a></li>
+            <li><a href="jogos.html" class="active">Jogos</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <section class="intro">
+          <h2>Jogos</h2>
+        </section>
+
+        <section class="card">
+            <h3>Blitzcrank's Poro Roundup</h3>
+          <div class="game-embed-wrap" aria-label="Jogos em destaque">
+            <!-- Badge: opens the Archive.org item in a new tab. No iframe, no internal controls. -->
+            <a class="game-badge" href="https://archive.org/details/blitzcranks-poro-roundup-v-0.9.11-hs" target="_blank" rel="noopener noreferrer" title="Abrir Blitzcrank's Poro Roundup no Archive.org">
+              <span class="game-badge-overlay" aria-hidden="true">
+                <!-- play icon -->
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="rgba(0,0,0,0.45)" />
+                  <path d="M10 8v8l6-4-6-4z" fill="#fff" />
+                </svg>
+              </span>
+            </a>
+            <div class="download-panel" style="margin-top:0.75rem;width:320px;max-width:100%">
+              <div style="font-size:0.95rem;color:var(--muted);margin-bottom:0.4rem">Arquivos disponíveis no Archive.org</div>
+              <div style="display:flex;gap:0.5rem">
+                <a class="btn" href="https://archive.org/download/blitzcranks-poro-roundup-v-0.9.11-hs/" target="_blank" rel="noopener noreferrer">Ver arquivos</a>
+                <button id="openFileBtn" class="btn" style="background:transparent;color:var(--primary);border:1px solid rgba(75,143,216,0.12)">Abrir arquivo</button>
+              </div>
+              <div style="margin-top:0.5rem;display:flex;gap:0.5rem">
+                <input id="fileNameInput" placeholder="Digite nome exato do arquivo (ex: nome.ipa ou nome.iso)" style="flex:1;padding:0.45rem;border-radius:8px;border:1px solid rgba(15,58,90,0.06)" />
+              </div>
+              <div style="margin-top:0.5rem;font-size:0.82rem;color:var(--muted)">Dica: clique em "Ver arquivos" para copiar o nome exato e cole aqui, depois clique em "Abrir arquivo".</div>
+            </div>
+          </div>
+          
+          <!-- Ruffle player option -->
+          <div class="ruffle-section" style="margin-top:1rem;max-width:640px;">
+            <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap">
+              <button id="ruffleLoadBtn" class="btn">Executar aqui (Ruffle)</button>
+              <a href="https://unpkg.com/@ruffle-rs/ruffle" target="_blank" rel="noopener noreferrer" style="color:var(--muted);font-size:0.9rem">Sobre Ruffle</a>
+            </div>
+            <div id="ruffleContainer" style="margin-top:0.75rem;display:none;">
+              <!-- player será inserido aqui -->
+              <div id="game-player" style="width:100%;height:0;padding-bottom:56.25%;position:relative;background:#000;border-radius:18px;overflow:hidden"></div>
+            </div>
+            <div style="margin-top:0.75rem;color:var(--muted);font-size:0.92rem">
+              <strong>Por que isso funciona?</strong>
+              <ol style="margin:0.3rem 0 0 1.1rem;padding:0">
+                <li>Sem downloads: o jogador não precisa baixar nada no PC.</li>
+                <li>Emulação em tempo real: o Ruffle converte o jogo Flash antigo em algo que o navegador entende.</li>
+                <li>Independente de site: o jogo roda no seu ambiente, não apenas em um iframe externo.</li>
+              </ol>
+              <div style="margin-top:0.4rem;font-size:0.86rem;color:var(--muted)">Dica: se o jogo carregar e ficar parado, clique nele para ativar (navegadores bloqueiam áudio/autoplay até interação).</div>
+            </div>
+          </div>
+          <!-- Ruffle fallback (hidden until needed) -->
+          <div id="ruffleFallback" style="display:none;margin-top:0.9rem;max-width:640px;">
+            <div class="card" style="background:linear-gradient(180deg,#fff,#f6f9fb);padding:0.9rem;border-radius:10px;">
+              <h4 style="margin:0 0 0.5rem 0;color:var(--accent)">Alternativa — arquivo disponível</h4>
+              <p style="margin:0 0 .6rem 0;color:var(--muted)">O Ruffle não conseguiu carregar o SWF (provável bloqueio CORS). Você pode abrir ou baixar o arquivo diretamente no Archive.org.</p>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <a class="btn" href="https://archive.org/details/blitzcranks-poro-roundup-v-0.9.11-hs" target="_blank" rel="noopener noreferrer">Abrir página (Archive.org)</a>
+                <a class="btn" id="openSwfDirect" href="#" target="_blank" rel="noopener noreferrer">Abrir SWF direto</a>
+                <a class="btn" href="https://archive.org/download/blitzcranks-poro-roundup-v-0.9.11-hs/Blitzcrank%27s%20Poro%20Roundup%20V%200.9.11%20HS.ipa" target="_blank" rel="noopener noreferrer">Baixar .ipa</a>
+                <button id="hideFallback" class="btn" style="background:transparent;color:var(--muted);border:1px solid rgba(15,58,90,0.04)">Fechar</button>
+              </div>
+              <div style="margin-top:0.6rem;font-size:0.86rem;color:var(--muted)">Se preferir, copie o nome do arquivo na lista e cole no campo de "Abrir arquivo" acima.</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© Conversa Geek — 2026</div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // abre arquivo específico da pasta de download do item no Archive.org
+    (function(){
+      const openBtn = document.getElementById('openFileBtn');
+      const input = document.getElementById('fileNameInput');
+      const base = 'https://archive.org/download/blitzcranks-poro-roundup-v-0.9.11-hs/';
+      if(openBtn && input){
+        openBtn.addEventListener('click', () => {
+          const name = input.value && input.value.trim();
+          if(!name){
+            alert('Digite o nome exato do arquivo (ex: Blitzcrank\'s Poro Roundup V 0.9.11 HS.ipa)');
+            return;
+          }
+          const url = base + encodeURIComponent(name);
+          window.open(url, '_blank', 'noopener');
+        });
+      }
+    })();
+  </script>
+  <script>
+    // Ruffle lazy-load and run
+    (function(){
+  const ruffleBtn = document.getElementById('ruffleLoadBtn');
+  const ruffleContainer = document.getElementById('ruffleContainer');
+  const gamePlayer = document.getElementById('game-player');
+  const remoteSwf = 'https://archive.org/download/blitzcranks-poro-roundup-v-0.9.11-hs/Blitzcrank%27s%20Poro%20Roundup%20V%200.9.11%20HS.swf';
+  const localSwf = './blitzcrank.swf';
+  // proxy base created by proxy/server.js (optional)
+  const proxyBase = 'http://localhost:8001/archive/blitzcranks-poro-roundup-v-0.9.11-hs/';
+  const proxySwf = proxyBase + encodeURIComponent("Blitzcrank's Poro Roundup V 0.9.11 HS.swf");
+  let ruffleLoaded = false;
+
+      function loadRuffleScript(callback){
+        if(window.RufflePlayer){ callback(); return; }
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/@ruffle-rs/ruffle';
+        s.onload = callback;
+        s.onerror = () => {
+          // show fallback
+          const fb = document.getElementById('ruffleFallback');
+          if(fb) fb.style.display = 'block';
+          alert('Falha ao carregar Ruffle. Verifique conexão ou use o link de download.');
+        };
+        document.head.appendChild(s);
+      }
+
+      ruffleBtn && ruffleBtn.addEventListener('click', () => {
+        if(ruffleLoaded){
+          ruffleContainer.style.display = 'block';
+          return;
+        }
+        // try proxy first (if user started it), then local file, then remote
+        fetch(proxySwf, { method: 'HEAD' }).then(res => {
+          if (res && res.ok) { startRuffleWith(proxySwf); return; }
+          return fetch(localSwf, { method: 'HEAD' });
+        }).then(res2 => {
+          if (res2 && res2.ok) { startRuffleWith(localSwf); return; }
+          // else fallback to remote
+          startRuffleWith(remoteSwf);
+        }).catch(() => {
+          // any network error -> try local then remote
+          fetch(localSwf, { method: 'HEAD' }).then(r => { if(r && r.ok) startRuffleWith(localSwf); else startRuffleWith(remoteSwf); }).catch(()=> startRuffleWith(remoteSwf));
+        });
+      });
+
+      function startRuffleWith(swfUrl){
+        loadRuffleScript(() => {
+          try{
+            const ruffle = window.RufflePlayer.newest();
+            const player = ruffle.createPlayer();
+            // set responsive sizing
+            player.style.position = 'absolute';
+            player.style.inset = '0';
+            player.style.width = '100%';
+            player.style.height = '100%';
+            gamePlayer.appendChild(player);
+            ruffleContainer.style.display = 'block';
+            // load the SWF
+            player.load({ url: swfUrl });
+            ruffleLoaded = true;
+            // listen for errors on the player
+            player.addEventListener('error', (ev) => {
+              console.error('Ruffle player error', ev);
+              const fb = document.getElementById('ruffleFallback'); if(fb) fb.style.display = 'block';
+            });
+          }catch(e){
+            console.error(e);
+            const fb = document.getElementById('ruffleFallback'); if(fb) fb.style.display = 'block';
+            alert('Erro ao iniciar o player Ruffle. Verifique console para detalhes.');
+          }
+        });
+      }
+
+      // wire fallback buttons
+      document.getElementById('openSwfDirect').addEventListener('click', (ev) => {
+        ev.preventDefault();
+        // try proxy first
+        fetch(proxySwf, { method: 'HEAD' }).then(r => {
+          if(r && r.ok){ window.open(proxySwf, '_blank', 'noopener'); }
+          else { window.open(remoteSwf, '_blank', 'noopener'); }
+        }).catch(()=> window.open(remoteSwf, '_blank', 'noopener'));
+      });
+      document.getElementById('hideFallback').addEventListener('click', () => {
+        const fb = document.getElementById('ruffleFallback'); if(fb) fb.style.display = 'none';
+      });
+    })();
+  </script>
+</body>
+</html>

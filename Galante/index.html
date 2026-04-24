@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Galante</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Galante — Linha Projeto</div>
+      <nav>
+        <a href="../Nova%20pasta/index.html">Voltar ao site</a>
+      </nav>
+    </header>
+
+    <div class="card">
+      <div class="hero">
+        <div class="hero-info">
+          <h1>Convite</h1>
+      </div>
+
+      <div class="preview-area">
+        <div class="badge-preview" id="badgePreview">
+          <div class="avatar" id="avatarWrap"><div style="color:var(--primary);font-weight:800">GP</div></div>
+          <div class="badge-text">
+            <h2 id="badgeName">Seu Nome</h2>
+            <div class="role" id="badgeRole">Convidado • Linha Projeto</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label>Avatar (opcional)
+            <input type="file" id="avatarInput" accept="image/*">
+          </label>
+          <label>Nome
+            <input type="text" id="nameInput" placeholder="Seu nome">
+          </label>
+          <label>Papel
+            <input type="text" id="roleInput" placeholder="Ex: Convidado / Palestrante">
+          </label>
+          <button class="btn" id="generateBtn">Gerar e baixar crachá</button>
+          <a class="btn" id="registerBtn" href="report.html" style="margin-left:0.5rem">Registrar</a>
+        </div>
+      </div>
+
+    </div>
+
+    <footer>Galante · Linha Projeto — 2026</footer>
+  </div>
+
+  <script>
+    (function(){
+      const avatarInput = document.getElementById('avatarInput');
+      const avatarWrap = document.getElementById('avatarWrap');
+      const nameInput = document.getElementById('nameInput');
+      const roleInput = document.getElementById('roleInput');
+      const badgeName = document.getElementById('badgeName');
+      const badgeRole = document.getElementById('badgeRole');
+      const generateBtn = document.getElementById('generateBtn');
+
+      let avatarData = null;
+
+      avatarInput.addEventListener('change', function(e){
+        const f = e.target.files && e.target.files[0];
+        if(!f) return;
+        const r = new FileReader();
+        r.onload = function(ev){
+          avatarData = ev.target.result;
+          avatarWrap.innerHTML = '';
+          const img = document.createElement('img'); img.src = avatarData; avatarWrap.appendChild(img);
+        };
+        r.readAsDataURL(f);
+      });
+
+      nameInput.addEventListener('input', function(){ badgeName.textContent = nameInput.value || 'Seu Nome'; });
+      roleInput.addEventListener('input', function(){ badgeRole.textContent = roleInput.value || 'Convidado • Linha Projeto'; });
+
+      function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+
+      generateBtn.addEventListener('click', function(){
+        const width = 1000, height = 600;
+        const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+        const ctx = canvas.getContext('2d');
+
+        // background
+        ctx.fillStyle = '#07261b'; ctx.fillRect(0,0,width,height);
+
+        // card
+        const cx = 80, cy = 80, cw = width - 160, ch = height - 160;
+        ctx.fillStyle = '#092f21'; roundRect(ctx,cx,cy,cw,ch,24); ctx.fill();
+
+        // avatar area
+        const avSize = 340; const avX = cx + 36; const avY = cy + (ch - avSize)/2;
+        if(avatarData){
+          const img = new Image(); img.onload = function(){
+            // draw rounded
+            ctx.save(); roundRect(ctx,avX,avY,avSize,avSize,18); ctx.clip(); ctx.drawImage(img,avX,avY,avSize,avSize); ctx.restore();
+            ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(95,212,142,0.14)'; roundRect(ctx,avX,avY,avSize,avSize,18); ctx.stroke();
+            drawTextAndFinish();
+          }; img.onerror = drawTextAndFinish; img.src = avatarData;
+        } else {
+          // placeholder
+          ctx.fillStyle = '#0b3d2e'; roundRect(ctx,avX,avY,avSize,avSize,18); ctx.fill();
+          ctx.fillStyle = '#5fd48e'; ctx.font = '700 80px Inter, Arial'; ctx.fillText('GP', avX + 40, avY + avSize/2 + 30);
+          drawTextAndFinish();
+        }
+
+        function drawTextAndFinish(){
+          // name
+          ctx.fillStyle = '#5fd48e'; ctx.font = '800 48px Inter, Arial'; ctx.fillText(nameInput.value || 'Seu Nome', avX + avSize + 40, avY + 120);
+          // role
+          ctx.fillStyle = '#bfe9d8'; ctx.font = '400 32px Inter, Arial'; ctx.fillText(roleInput.value || 'Convidado • Linha Projeto', avX + avSize + 40, avY + 170);
+
+          // small footer
+          ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.font = '300 20px Inter, Arial'; ctx.fillText('Galante · Linha Projeto', cx + 28, cy + ch - 28);
+
+          // export
+          canvas.toBlob(function(blob){
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'crachá_galante.png'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+          }, 'image/png');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
